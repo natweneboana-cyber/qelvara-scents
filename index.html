@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QÉLVARA SCENTS | Luxury Fragrances</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">QÉLVARA SCENTS</div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="cart" onclick="toggleCart()">
+    🛒 Cart (<span id="cart-count">0</span>)
+</div>
+
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="subtitle">DISCOVER YOUR SIGNATURE SCENT</p>
+            <h1>Luxury Has a Fragrance.</h1>
+            <p>
+                Discover beautiful fragrances inspired by timeless luxury.
+            </p>
+            <a href="#shop" class="shop-button">SHOP NOW</a>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="shop-section">
+        <h2>Our Fragrance Collection</h2>
+        <p>Find a scent that tells your story.</p>
+
+        <div class="products" id="product-list">
+            <!-- Products will be added with JavaScript -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>About QÉLVARA SCENTS</h2>
+        <p>
+            We bring you beautiful, affordable fragrances
+            inspired by some of the world's most loved scent profiles.
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <footer id="contact">
+        <h2>QÉLVARA SCENTS</h2>
+        <p>Your fragrance. Your identity.</p>
+        <p>Ghana 🇬🇭</p>
+        <p>&copy; 2026 QÉLVARA SCENTS. All rights reserved.</p>
+    </footer>
+<!-- SHOPPING CART -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart(false)">
+    <div class="cart-panel" onclick="event.stopPropagation()">
+
+        <div class="cart-header">
+            <h2>Your Shopping Cart</h2>
+            <button class="close-cart" onclick="toggleCart(false)">×</button>
+        </div>
+
+        <div id="cart-items">
+            Your cart is empty.
+        </div>
+
+        <div class="cart-total">
+            <h3>Total: <span id="cart-total">GH₵0.00</span></h3>
+            <button class="checkout-btn" onclick="openCheckout()">
+    PROCEED TO CHECKOUT
+</button>
+        </div>
+
+    </div>
+</div>
+<!-- CHECKOUT FORM -->
+<div class="checkout-overlay" id="checkout-overlay">
+    <div class="checkout-panel">
+
+        <div class="cart-header">
+            <h2>Customer Checkout</h2>
+            <button class="close-cart" onclick="closeCheckout()">×</button>
+        </div>
+
+        <form id="checkout-form">
+<!-- NATIONWIDE DELIVERY LOCATION -->
+<h3>Delivery Information</h3>
+
+<label for="delivery-region">Select Region</label>
+<select id="delivery-region" required>
+    <option value="">Choose your region</option>
+    <option value="Ashanti">Ashanti Region</option>
+    <option value="Greater Accra">Greater Accra Region</option>
+    <option value="Central">Central Region</option>
+    <option value="Eastern">Eastern Region</option>
+    <option value="Western">Western Region</option>
+    <option value="Western North">Western North Region</option>
+    <option value="Volta">Volta Region</option>
+    <option value="Oti">Oti Region</option>
+    <option value="Northern">Northern Region</option>
+    <option value="North East">North East Region</option>
+    <option value="Savannah">Savannah Region</option>
+    <option value="Upper East">Upper East Region</option>
+    <option value="Upper West">Upper West Region</option>
+    <option value="Bono">Bono Region</option>
+    <option value="Bono East">Bono East Region</option>
+    <option value="Ahafo">Ahafo Region</option>
+</select>
+
+<label for="delivery-city">City / Town</label>
+<input
+    type="text"
+    id="delivery-city"
+    placeholder="Enter your city or town"
+    required
+>
+
+<label for="customer-address">Specific Delivery Address</label>
+<textarea
+    id="customer-address"
+    placeholder="Enter your house number, street, landmark or delivery directions"
+    required
+></textarea>
+
+<label for="ghana-post-gps">GhanaPost GPS Address (Optional)</label>
+<input
+    type="text"
+    id="ghana-post-gps"
+    placeholder="e.g. GA-123-4567"
+>
+
+<!-- PAYMENT METHOD -->
+<div id="payment-options" style="display: none;">
+    <label>Choose Payment Method</label>
+    <div id="payment-method-choices"></div>
+</div>
+
+            <label for="customer-name">Full Name</label>
+            <input
+                type="text"
+                id="customer-name"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="customer-phone">Phone Number</label>
+            <input
+                type="tel"
+                id="customer-phone"
+                placeholder="e.g. 0241234567"
+                required
+            >
+
+            <h3>Your Order</h3>
+            <div id="checkout-order-summary"></div>
+
+            <h3 id="checkout-total">Total: GH₵0.00</h3>
+
+            <button type="submit" class="checkout-btn">
+                PLACE ORDER ON WHATSAPP
+            </button>
+
+        </form>
+    </div>
+</div>
+    <script src="js/script.js"></script>
+</body>
+</html>
